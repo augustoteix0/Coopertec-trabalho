@@ -134,6 +134,10 @@ body {
   font-weight: 700 !important;
 }
 
+.btn-primary{
+  padding: 10px;
+}
+
 .nav-admin-btn:hover {
   background: var(--blue-bright) !important;
 }
