@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel ADM — Coopertec</title>
+  <link rel="stylesheet" href="/css/style.css?v=3" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="logo-brand">
+        <span class="logo-icon" aria-hidden="true">❄</span>
+        <span class="logo-text">Coopertec</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="/index.html">Home</a>
+        <a href="/index.html#servicos">Serviços</a>
+        <a href="/index.html#diferenciais">Diferenciais</a>
+        <a href="/orcamento.html">Solicitar Orçamento</a>
+        <a href="/notas-fiscais.html">Notas Fiscais</a>
+        <a href="/admin.html" class="nav-admin-btn active">Painel ADM</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TELA DE LOGIN DO ADM -->
+  <section id="adm-login-section" class="adm-login-wrapper">
+    <div class="container">
+      <div class="card adm-login-card">
+        <span class="hero-pill">
+          <span>🔐</span>
+          <span>Acesso Restrito — Administrador</span>
+        </span>
+        <h2>Entrar no Painel ADM</h2>
+        <p class="adm-login-desc">
+          Digite o e-mail e a senha do administrador para gerenciar chamados, gráficos e notas fiscais.
+        </p>
+
+        <div id="login-error" class="alert"></div>
+
+        <form id="form-login-adm" novalidate>
+          <div class="form-group">
+            <label for="adm-email">E-mail</label>
+            <input
+              type="email"
+              id="adm-email"
+              name="email"
+              placeholder="200232026@gmail.com"
+              autocomplete="username"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="adm-senha">Senha</label>
+            <input
+              type="password"
+              id="adm-senha"
+              name="senha"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-green adm-login-submit">
+            Entrar no Painel
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEÚDO PROTEGIDO DO PAINEL ADM -->
+  <div id="adm-dashboard-content" style="display: none;">
+    <section class="admin-hero">
+      <div class="container admin-hero-flex">
+        <div>
+          <span class="hero-pill">
+            <span>🔐</span>
+            <span>Área Administrativa — Gestão de Chamados &amp; Notas Fiscais (BD)</span>
+          </span>
+          <h1>Painel do Administrador</h1>
+          <p>
+            Acompanhe as solicitações de orçamento, altere status no banco de dados, visualize o gráfico
+            e gerencie as notas fiscais da Coopertec.
+          </p>
+        </div>
+        <div class="admin-top-actions">
+          <a href="/orcamento.html" class="btn-green">+ Novo Orçamento</a>
+          <button type="button" id="btn-atualizar-painel" class="btn-dark-outline">↻ Atualizar Dados</button>
+          <button type="button" id="btn-sair-adm" class="btn-logout-adm">Sair</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="inner-section">
+      <div class="container">
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span>Total de Chamados</span>
+            <strong id="kpi-total">0</strong>
+          </div>
+          <div class="kpi-card kpi-warn">
+            <span>Pendentes</span>
+            <strong id="kpi-pendente">0</strong>
+          </div>
+          <div class="kpi-card kpi-info">
+            <span>Em Atendimento</span>
+            <strong id="kpi-andamento">0</strong>
+          </div>
+          <div class="kpi-card kpi-ok">
+            <span>Concluídos</span>
+            <strong id="kpi-concluido">0</strong>
+          </div>
+        </div>
+
+        <!-- Gráfico + Resumo Operacional -->
+        <div class="admin-analytics-grid">
+          <div class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h2>Chamados por Status</h2>
+                <p>Atualizado automaticamente conforme os registros do banco SQLite</p>
+              </div>
+              <span class="chart-tag">Tempo real (BD)</span>
+            </div>
+            <div id="grafico-status-container" class="chart-body"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h2>Resumo Operacional</h2>
+                <p>Indicadores rápidos para tomada de decisão do administrador</p>
+              </div>
+            </div>
+            <div class="summary-metrics-list">
+              <div class="summary-row">
+                <span>Chamados de Emergência / Alta Urgência</span>
+                <strong id="metric-urgentes">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Atendimentos em Guarulhos</span>
+                <strong id="metric-guarulhos">0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Atendimentos em São Paulo</span>
+                <strong id="metric-sp">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabela de Chamados -->
+        <div class="card admin-table-card">
+          <div class="section-header admin-table-header">
+            <div>
+              <h2>Chamados Cadastrados</h2>
+              <p>Altere o status diretamente para persistir no banco de dados</p>
+            </div>
+
+            <div class="admin-filters">
+              <input
+                type="text"
+                id="filtro-busca"
+                placeholder="Buscar estabelecimento, responsável ou cidade..."
+              />
+              <select id="filtro-status">
+                <option value="TODOS">Todos os status</option>
+                <option value="Pendente">Pendente</option>
+                <option value="Em Atendimento">Em Atendimento</option>
+                <option value="Concluído">Concluído</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="admin-feedback" class="alert"></div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#ID</th>
+                  <th>Estabelecimento / Contato</th>
+                  <th>Cidade &amp; Tipo</th>
+                  <th>Serviço</th>
+                  <th>Urgência</th>
+                  <th>Descrição</th>
+                  <th>Status (BD)</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-chamados">
+                <tr><td colspan="7">Carregando chamados do banco de dados...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Gestão de Notas Fiscais -->
+        <div class="card admin-table-card" style="margin-top: 24px;">
+          <div class="section-header admin-table-header">
+            <div>
+              <h2>Gestão de Notas Fiscais (BD)</h2>
+              <p>Cadastre novas notas fiscais, altere o status de pagamento ou exclua registros</p>
+            </div>
+            <span class="chart-tag">Financeiro / ADM</span>
+          </div>
+
+          <div id="nf-adm-feedback" class="alert"></div>
+
+          <form id="form-nova-nf" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nf-numero">Número da Nota *</label>
+                <input type="text" id="nf-numero" placeholder="Ex: NF-001045" required />
+              </div>
+
+              <div class="form-group">
+                <label for="nf-cnpj">CNPJ do Cliente *</label>
+                <input type="text" id="nf-cnpj" placeholder="Ex: 11.222.333/0001-44" required />
+              </div>
+
+              <div class="form-group">
+                <label for="nf-estabelecimento">Estabelecimento *</label>
+                <input type="text" id="nf-estabelecimento" placeholder="Ex: Açougue Bom Sabor" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nf-servico">Serviço Realizado *</label>
+                <input type="text" id="nf-servico" placeholder="Ex: Manutenção em câmara fria" required />
+              </div>
+
+              <div class="form-group">
+                <label for="nf-valor">Valor Total (R$) *</label>
+                <input type="number" step="0.01" min="0.01" id="nf-valor" placeholder="1250.00" required />
+              </div>
+
+              <div class="form-group">
+                <label for="nf-data">Data de Emissão *</label>
+                <input type="date" id="nf-data" required />
+              </div>
+
+              <div class="form-group">
+                <label for="nf-status">Status Pagamento *</label>
+                <select id="nf-status" required>
+                  <option value="Aguardando">Aguardando</option>
+                  <option value="Pago">Pago</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-blue-solid">+ Cadastrar Nota Fiscal</button>
+          </form>
+
+          <div class="table-wrapper" style="margin-top: 22px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nº Nota</th>
+                  <th>Estabelecimento</th>
+                  <th>CNPJ</th>
+                  <th>Serviço Realizado</th>
+                  <th>Data</th>
+                  <th>Valor (R$)</th>
+                  <th>Status / Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-notas-adm">
+                <tr><td colspan="7">Carregando notas fiscais...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer-dark">
+    <div class="container footer-bottom">
+      <p>© 2024 Coopertec — Painel Administrativo (Sprint 3 - ENIAC)</p>
+      <p><a href="/index.html" style="color:#94a3b8;">Voltar para a Home</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js?v=3"></script>
+  <script src="/js/admin.js?v=3"></script>
+</body>
+</html>

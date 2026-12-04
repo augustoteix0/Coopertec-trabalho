@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Notas Fiscais — Coopertec</title>
+  <link rel="stylesheet" href="/css/style.css?v=3" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="logo-brand">
+        <span class="logo-icon" aria-hidden="true">❄</span>
+        <span class="logo-text">Coopertec</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="/index.html">Home</a>
+        <a href="/index.html#servicos">Serviços</a>
+        <a href="/index.html#diferenciais">Diferenciais</a>
+        <a href="/orcamento.html">Solicitar Orçamento</a>
+        <a href="/notas-fiscais.html" class="active">Notas Fiscais</a>
+        <a href="/admin.html" class="nav-admin-btn">Painel ADM</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="inner-section">
+    <div class="container">
+      <div class="card">
+        <div class="section-header">
+          <h2>Consulta de Notas Fiscais</h2>
+          <p>Busque por número da nota (ex: NF-001042), CNPJ ou nome do estabelecimento.</p>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="campo-busca-nf" placeholder="Ex: NF-001042, 12.345.678/0001-90 ou Mercado Central..." />
+          <button id="btn-buscar-nf" class="btn-blue-solid">Buscar</button>
+          <button id="btn-limpar-nf" class="btn-dark-outline" style="color:#0f172a;background:#fff;border-color:#cbd5e1;">Mostrar Todas</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nº Nota</th>
+                <th>Estabelecimento</th>
+                <th>CNPJ</th>
+                <th>Serviço Realizado</th>
+                <th>Data</th>
+                <th>Valor (R$)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-notas">
+              <tr><td colspan="7">Carregando notas fiscais...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-dark">
+    <div class="container footer-bottom">
+      <p>© 2024 Coopertec — Projeto de Extensão Web Standards (Faculdade ENIAC)</p>
+      <p><a href="/index.html" style="color:#94a3b8;">Voltar para a Home</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js?v=3"></script>
+  <script src="/js/notas.js?v=3"></script>
+</body>
+</html>

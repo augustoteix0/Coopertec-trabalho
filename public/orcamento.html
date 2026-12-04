@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitar Orçamento — CooperTec</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="logo-brand">
+        <span class="logo-icon" aria-hidden="true">❄</span>
+        <span class="logo-text">Coopertec</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="/index.html" class="active">Home</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Diferenciais</a>
+        <a href="/orcamento.html">Solicitar Orçamento</a>
+        <a href="/notas-fiscais.html">Notas Fiscais</a>
+        <a href="/admin.html" class="nav-admin-btn">Painel ADM</a>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="card form-card">
+        <div class="section-header">
+          <h2>Solicitação de Orçamento / Serviço</h2>
+          <p>Preencha os dados abaixo. A solicitação será validada e salva no banco de dados.</p>
+        </div>
+
+        <div id="feedback" class="alert"></div>
+
+        <form id="form-orcamento" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome_responsavel">Nome do Responsável *</label>
+              <input type="text" id="nome_responsavel" name="nome_responsavel" placeholder="Ex: Rogério Fedulo" required />
+            </div>
+
+            <div class="form-group">
+              <label for="estabelecimento">Estabelecimento / Empresa *</label>
+              <input type="text" id="estabelecimento" name="estabelecimento" placeholder="Ex: Açougue Paulista" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tipo_estabelecimento">Tipo de Estabelecimento *</label>
+              <select id="tipo_estabelecimento" name="tipo_estabelecimento" required>
+                <option value="">Selecione...</option>
+                <option value="Restaurante">Restaurante</option>
+                <option value="Açougue">Açougue</option>
+                <option value="Supermercado">Supermercado</option>
+                <option value="Padaria / Lanchonete">Padaria / Lanchonete</option>
+                <option value="Outro">Outro comércio</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cidade">Cidade / Região *</label>
+              <select id="cidade" name="cidade" required>
+                <option value="">Selecione...</option>
+                <option value="Guarulhos">Guarulhos</option>
+                <option value="São Paulo (Zona Leste)">São Paulo (Zona Leste)</option>
+                <option value="São Paulo (Zona Norte)">São Paulo (Zona Norte)</option>
+                <option value="São Paulo (Centro / Outras)">São Paulo (Centro / Outras)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="telefone">Telefone / WhatsApp *</label>
+              <input type="text" id="telefone" name="telefone" placeholder="(11) 99999-9999" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail *</label>
+              <input type="email" id="email" name="email" placeholder="contato@empresa.com.br" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="servico_id">Serviço Desejado *</label>
+              <select id="servico_id" name="servico_id" required>
+                <option value="">Carregando serviços...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="urgencia">Nível de Urgência *</label>
+              <select id="urgencia" name="urgencia" required>
+                <option value="Normal">Normal</option>
+                <option value="Alta (Equipamento parando)">Alta (Equipamento parando)</option>
+                <option value="Emergência (Câmara / Ilha parada)">Emergência (Câmara / Ilha parada)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="descricao_problema">Descrição do Problema ou Necessidade *</label>
+            <textarea id="descricao_problema" name="descricao_problema" rows="4" placeholder="Descreva o equipamento, temperatura atual, sintomas ou necessidade de instalação..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar Solicitação</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>CooperTec</strong> — Projeto de Extensão Web Standards (Faculdade ENIAC)</p>
+    </div>
+  </footer>
+
+  <script src="/js/orcamento.js"></script>
+</body>
+</html>
