@@ -1,35 +1,40 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const sqlite3 = require('sqlite3').verbose();
+// node:sqlite vem embutido no Node 22+ (sem módulo nativo, funciona na Vercel)
+const { DatabaseSync } = require('node:sqlite');
+const schemaSQL = require('./database/schema');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 const isVercel = Boolean(process.env.VERCEL);
 const dbDir = isVercel ? '/tmp/coopertec-db' : path.join(__dirname, 'database');
+fs.mkdirSync(dbDir, { recursive: true });
+const dbPath = path.join(dbDir, 'coopertec.db');
 
-if (!fs.existsSync(dbDir)) {
-  fs.mkdirSync(dbDir, { recursive: true });
+let conn;
+try {
+  conn = new DatabaseSync(dbPath);
+  conn.exec(schemaSQL);
+  console.log('Conectado ao banco SQLite em:', dbPath);
+} catch (err) {
+  console.error('Erro ao iniciar o banco SQLite:', err.message);
+  throw err;
 }
 
-const dbPath = path.join(dbDir, 'coopertec.db');
-const schemaPath = path.join(__dirname, 'database', 'schema.sql');
-
-const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) {
-    console.error('Erro ao conectar no SQLite:', err.message);
-    process.exit(1);
+// Adaptador com a mesma interface (callback) usada nas rotas abaixo
+const db = {
+  all(sql, params, cb) {
+    try { cb(null, conn.prepare(sql).all(...params)); } catch (e) { cb(e); }
+  },
+  run(sql, params, cb) {
+    try {
+      const r = conn.prepare(sql).run(...params);
+      cb.call({ lastID: Number(r.lastInsertRowid), changes: Number(r.changes) }, null);
+    } catch (e) { cb.call({}, e); }
   }
-  console.log('Conectado ao banco SQLite em:', dbPath);
-});
-
-const schemaSQL = fs.readFileSync(schemaPath, 'utf8');
-db.exec(schemaSQL, (err) => {
-  if (err) {
-    console.error('Erro ao executar schema.sql:', err.message);
-  }
-});
+};
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
