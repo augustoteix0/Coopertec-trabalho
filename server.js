@@ -271,6 +271,7 @@ app.delete('/api/notas-fiscais/:id', (req, res) => {
   });
 });
 
+
 if (!isVercel) {
   app.listen(PORT, () => {
     console.log(`Servidor CooperTec rodando em http://localhost:${PORT}`);
